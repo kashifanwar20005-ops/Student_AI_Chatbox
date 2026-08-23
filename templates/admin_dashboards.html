@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            padding: 30px 15px;
+            color: #222;
+        }
+
+        .dashboard {
+            width: 100%;
+            max-width: 1000px;
+            margin: auto;
+            background: rgba(255,255,255,0.97);
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.25);
+        }
+
+        /* HEADER */
+
+        .header {
+            background: linear-gradient(135deg, #2563eb, #5b21b6);
+            color: white;
+            padding: 30px 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header-info h1 {
+            font-size: 28px;
+            margin-bottom: 7px;
+        }
+
+        .header-info p {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        .admin-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            margin-top: 12px;
+            padding: 7px 13px;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.15);
+            font-size: 11px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #22c55e;
+            border-radius: 50%;
+        }
+
+        .logout-btn {
+            text-decoration: none;
+            color: white;
+            background: rgba(255,255,255,0.16);
+            padding: 11px 17px;
+            border-radius: 12px;
+            font-size: 12px;
+            transition: 0.25s;
+        }
+
+        .logout-btn:hover {
+            background: white;
+            color: #5b21b6;
+        }
+
+        /* CONTENT */
+
+        .content {
+            padding: 35px;
+        }
+
+        .welcome {
+            margin-bottom: 25px;
+        }
+
+        .welcome h2 {
+            font-size: 24px;
+            margin-bottom: 7px;
+        }
+
+        .welcome p {
+            color: #666;
+            font-size: 13px;
+        }
+
+        /* STATS */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            padding: 22px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #eef2ff, #f5f3ff);
+            border: 1px solid #ddd6fe;
+            transition: 0.25s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.10);
+        }
+
+        .stat-icon {
+            font-size: 27px;
+            margin-bottom: 10px;
+        }
+
+        .stat-number {
+            font-size: 27px;
+            font-weight: bold;
+            color: #4f46e5;
+            margin-bottom: 4px;
+        }
+
+        .stat-title {
+            font-size: 12px;
+            color: #666;
+        }
+
+        /* SECTION */
+
+        .section-title {
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        /* MANAGEMENT CARDS */
+
+        .management {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .manage-card {
+            text-decoration: none;
+            color: #222;
+            padding: 23px;
+            border-radius: 18px;
+            background: white;
+            border: 1px solid #e5e7eb;
+            transition: 0.25s;
+        }
+
+        .manage-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.10);
+            border-color: #c4b5fd;
+        }
+
+        .manage-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            background: #eef2ff;
+            font-size: 24px;
+            margin-bottom: 13px;
+        }
+
+        .manage-card h3 {
+            font-size: 16px;
+            margin-bottom: 7px;
+        }
+
+        .manage-card p {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .arrow {
+            display: inline-block;
+            margin-top: 12px;
+            color: #4f46e5;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* QUICK PANEL */
+
+        .quick-panel {
+            margin-top: 25px;
+            padding: 23px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #eef2ff, #faf5ff);
+            border: 1px solid #ddd6fe;
+        }
+
+        .quick-panel h3 {
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .quick-action {
+            text-decoration: none;
+            text-align: center;
+            padding: 13px 10px;
+            border-radius: 12px;
+            background: white;
+            color: #333;
+            border: 1px solid #e5e7eb;
+            font-size: 12px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .quick-action:hover {
+            background: #4f46e5;
+            color: white;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            border-top: 1px solid #eee;
+            color: #999;
+            font-size: 11px;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 700px) {
+
+            body {
+                padding: 10px;
+            }
+
+            .header {
+                padding: 25px 20px;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .content {
+                padding: 22px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .management {
+                grid-template-columns: 1fr;
+            }
+
+            .quick-actions {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <div class="header-info">
+
+            <h1>🛠️ Admin Dashboard</h1>
+
+            <p>
+                AI Student Support Administration
+            </p>
+
+            <div class="admin-status">
+                <span class="status-dot"></span>
+                Administrator • Online
+            </div>
+
+        </div>
+
+        <a href="/admin/logout" class="logout-btn">
+            🚪 Logout
+        </a>
+
+    </div>
+
+
+    <!-- CONTENT -->
+
+    <div class="content">
+
+        <div class="welcome">
+
+            <h2>
+                Welcome, Admin 👋
+            </h2>
+
+            <p>
+                Manage students, conversations, FAQs and system activity.
+            </p>
+
+        </div>
+
+
+        <!-- STATISTICS -->
+
+        <div class="stats">
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    👨‍🎓
+                </div>
+
+                <div class="stat-number">
+                    {{ student_count }}
+                </div>
+
+                <div class="stat-title">
+                    Registered Students
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    💬
+                </div>
+
+                <div class="stat-number">
+                    {{ chat_count }}
+                </div>
+
+                <div class="stat-title">
+                    Total Chat Messages
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    📚
+                </div>
+
+                <div class="stat-number">
+                    {{ faq_count }}
+                </div>
+
+                <div class="stat-title">
+                    Total FAQs
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- MANAGEMENT -->
+
+        <h3 class="section-title">
+            Administration
+        </h3>
+
+
+        <div class="management">
+
+            <a href="/admin/students" class="manage-card">
+
+                <div class="manage-icon">
+                    👨‍🎓
+                </div>
+
+                <h3>
+                    Student Management
+                </h3>
+
+                <p>
+                    View and manage all registered students.
+                </p>
+
+                <span class="arrow">
+                    Open Students →
+                </span>
+
+            </a>
+
+
+            <a href="/admin/chats" class="manage-card">
+
+                <div class="manage-icon">
+                    💬
+                </div>
+
+                <h3>
+                    Chat History
+                </h3>
+
+                <p>
+                    View conversations between students and the AI assistant.
+                </p>
+
+                <span class="arrow">
+                    View Chats →
+                </span>
+
+            </a>
+
+
+            <a href="/admin/faqs" class="manage-card">
+
+                <div class="manage-icon">
+                    📚
+                </div>
+
+                <h3>
+                    FAQ Management
+                </h3>
+
+                <p>
+                    Add, edit and manage student support FAQs.
+                </p>
+
+                <span class="arrow">
+                    Manage FAQs →
+                </span>
+
+            </a>
+
+
+            <a href="/admin/overview" class="manage-card">
+
+                <div class="manage-icon">
+                    📊
+                </div>
+
+                <h3>
+                    System Overview
+                </h3>
+
+                <p>
+                    Monitor students, chats and overall system activity.
+                </p>
+
+                <span class="arrow">
+                    View Overview →
+                </span>
+
+            </a>
+
+        </div>
+
+
+        <!-- QUICK ACTIONS -->
+
+        <div class="quick-panel">
+
+            <h3>
+                ⚡ Quick Actions
+            </h3>
+
+            <div class="quick-actions">
+
+                <a href="/admin/students" class="quick-action">
+                    👨‍🎓 Students
+                </a>
+
+                <a href="/admin/chats" class="quick-action">
+                    💬 Chats
+                </a>
+
+                <a href="/admin/faqs" class="quick-action">
+                    📚 FAQs
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <div class="footer">
+        🛡️ AI Student Support • Administrator Portal
+    </div>
+
+</div>
+
+</body>
+</html>

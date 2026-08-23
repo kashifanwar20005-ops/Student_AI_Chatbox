@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>System Overview</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .chat-container {
+            height: 90vh;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="chat-container">
+
+        <div class="chat-header">
+            <h1>📊 System Overview</h1>
+            <p>AI Student Support System</p>
+        </div>
+
+        <div style="padding: 20px;">
+
+            <div class="message bot-message">
+                👨‍🎓 <strong>{{ student_count }}</strong><br>
+                Total Registered Students
+            </div>
+
+            <div class="message bot-message">
+                💬 <strong>{{ chat_count }}</strong><br>
+                Total Chat Messages
+            </div>
+
+            <div class="message bot-message">
+                📚 <strong>{{ faq_count }}</strong><br>
+                Total FAQs
+            </div>
+
+            <div class="message bot-message">
+                🟢 <strong>System Status</strong><br>
+                Student Support System is running
+            </div>
+
+            <a href="/admin">
+                <button style="width:100%; padding:12px; margin-top:15px;">
+                    ← Back to Admin Dashboard
+                </button>
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

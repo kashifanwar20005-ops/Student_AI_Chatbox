@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Chat History</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="chat-container">
+
+        <div class="chat-header">
+            <h1>💬 Student Chat History</h1>
+            <p>View chatbot conversations</p>
+        </div>
+
+        <div style="padding: 20px; overflow-y: auto;">
+
+            {% if chats %}
+
+                {% for chat in chats %}
+
+                <div class="message bot-message">
+
+                    <strong>Student:</strong>
+                    {{ chat["student_name"] or "Unknown" }}<br><br>
+
+                    <strong>Question:</strong><br>
+                    {{ chat["user_message"] }}<br><br>
+
+                    <strong>AI Response:</strong><br>
+                    {{ chat["bot_response"] }}<br><br>
+
+                    <small>
+                        🕐 {{ chat["created_at"] }}
+                    </small>
+
+                </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p>No chat history available.</p>
+
+            {% endif %}
+
+            <a href="/admin">
+                <button style="width:100%; padding:12px; margin-top:15px;">
+                    ← Back to Admin Dashboard
+                </button>
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

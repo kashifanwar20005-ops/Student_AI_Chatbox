@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            padding: 30px 15px;
+            color: #222;
+        }
+
+        .dashboard {
+            width: 100%;
+            max-width: 1000px;
+            margin: auto;
+            background: rgba(255,255,255,0.96);
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.25);
+        }
+
+        /* HEADER */
+
+        .header {
+            background: linear-gradient(135deg, #2563eb, #5b21b6);
+            color: white;
+            padding: 30px 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header-left h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .header-left p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .online {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            margin-top: 12px;
+            font-size: 12px;
+            background: rgba(255,255,255,0.15);
+            padding: 7px 12px;
+            border-radius: 20px;
+        }
+
+        .dot {
+            width: 9px;
+            height: 9px;
+            background: #22c55e;
+            border-radius: 50%;
+        }
+
+        .profile-btn {
+            background: rgba(255,255,255,0.18);
+            color: white;
+            text-decoration: none;
+            padding: 12px 17px;
+            border-radius: 12px;
+            font-size: 13px;
+            transition: 0.25s;
+            white-space: nowrap;
+        }
+
+        .profile-btn:hover {
+            background: white;
+            color: #4f46e5;
+        }
+
+        /* CONTENT */
+
+        .content {
+            padding: 35px;
+        }
+
+        .welcome {
+            margin-bottom: 30px;
+        }
+
+        .welcome h2 {
+            font-size: 25px;
+            color: #222;
+            margin-bottom: 7px;
+        }
+
+        .welcome p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* AI CARD */
+
+        .ai-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #eef2ff, #f5f3ff);
+            border: 1px solid #ddd6fe;
+        }
+
+        .ai-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            flex-shrink: 0;
+        }
+
+        .ai-info {
+            flex: 1;
+        }
+
+        .ai-info h3 {
+            font-size: 19px;
+            margin-bottom: 7px;
+        }
+
+        .ai-info p {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .chat-btn {
+            text-decoration: none;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: white;
+            padding: 13px 20px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: bold;
+            white-space: nowrap;
+            transition: 0.25s;
+        }
+
+        .chat-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(79,70,229,0.25);
+        }
+
+        /* SECTION */
+
+        .section-title {
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        /* CARDS */
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .card {
+            text-decoration: none;
+            color: #222;
+            padding: 22px;
+            border-radius: 18px;
+            background: white;
+            border: 1px solid #e5e7eb;
+            transition: 0.25s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.10);
+            border-color: #c4b5fd;
+        }
+
+        .card-icon {
+            font-size: 27px;
+            margin-bottom: 12px;
+        }
+
+        .card h3 {
+            font-size: 16px;
+            margin-bottom: 7px;
+        }
+
+        .card p {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        /* BOTTOM ACTIONS */
+
+        .actions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .action {
+            text-decoration: none;
+            text-align: center;
+            padding: 13px;
+            border-radius: 12px;
+            background: #f3f4f6;
+            color: #333;
+            font-size: 13px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .action:hover {
+            background: #e5e7eb;
+        }
+
+        .logout {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .logout:hover {
+            background: #fecaca;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 11px;
+            color: #999;
+            border-top: 1px solid #eee;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 650px) {
+
+            body {
+                padding: 10px;
+            }
+
+            .header {
+                padding: 25px 20px;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .content {
+                padding: 22px;
+            }
+
+            .ai-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .chat-btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .actions {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <div class="header-left">
+
+            <h1>🎓 Student Dashboard</h1>
+
+            <p>AI Student Support Services</p>
+
+            <div class="online">
+                <span class="dot"></span>
+                Online • Student Support Assistant
+            </div>
+
+        </div>
+
+        <a href="/profile" class="profile-btn">
+            👤 My Profile
+        </a>
+
+    </div>
+
+
+    <!-- CONTENT -->
+
+    <div class="content">
+
+        <div class="welcome">
+
+            <h2>
+                Welcome, {{ name }} 👋
+            </h2>
+
+            <p>
+                Your academic assistant is ready to help you.
+            </p>
+
+        </div>
+
+
+        <!-- AI CHATBOT -->
+
+        <div class="ai-card">
+
+            <div class="ai-icon">
+                🤖
+            </div>
+
+            <div class="ai-info">
+
+                <h3>AI Student Assistant</h3>
+
+                <p>
+                    Ask questions about Java, Python, DBMS, DSA,
+                    exams, placements, interviews and more.
+                </p>
+
+            </div>
+
+            <a href="/chatbot" class="chat-btn">
+                Start Chat →
+            </a>
+
+        </div>
+
+
+        <!-- SUPPORT -->
+
+        <h3 class="section-title">
+            Student Support
+        </h3>
+
+
+        <div class="cards">
+
+            <a href="/chatbot?category=academic" class="card">
+
+                <div class="card-icon">
+                    📚
+                </div>
+
+                <h3>Academic Support</h3>
+
+                <p>
+                    Java, Python, DBMS, DSA, OS and Machine Learning.
+                </p>
+
+            </a>
+
+
+            <a href="/chatbot?category=exam" class="card">
+
+                <div class="card-icon">
+                    📝
+                </div>
+
+                <h3>Exam & Study</h3>
+
+                <p>
+                    Exam preparation, important questions
+                    and study guidance.
+                </p>
+
+            </a>
+
+
+            <a href="/chatbot?category=placement" class="card">
+
+                <div class="card-icon">
+                    💼
+                </div>
+
+                <h3>Placement Support</h3>
+
+                <p>
+                    Aptitude, coding, interviews and resume preparation.
+                </p>
+
+            </a>
+
+
+            <a href="/chatbot?category=services" class="card">
+
+                <div class="card-icon">
+                    🎯
+                </div>
+
+                <h3>Student Services</h3>
+
+                <p>
+                    Attendance, assignments and general student queries.
+                </p>
+
+            </a>
+
+        </div>
+
+
+        <!-- ACTIONS -->
+
+        <div class="actions">
+
+            <a href="/history" class="action">
+                📜 Chat History
+            </a>
+
+            <a href="/profile" class="action">
+                👤 My Profile
+            </a>
+
+            <a href="/logout" class="action logout">
+                🚪 Logout
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer">
+        🎓 AI Student Support • Your Academic Companion
+    </div>
+
+</div>
+
+</body>
+</html>

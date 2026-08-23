@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Registered Students</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="chat-container">
+
+        <div class="chat-header">
+            <h1>👨‍🎓 Registered Students</h1>
+            <p>Student Management</p>
+        </div>
+
+        <div style="padding: 20px; overflow-y: auto;">
+
+            {% if students %}
+
+                {% for student in students %}
+
+                <div class="message bot-message">
+
+                    <strong>Student ID:</strong> {{ student[0] }}<br>
+
+                    <strong>Name:</strong> {{ student[1] }}<br>
+
+                    <strong>Email:</strong> {{ student[2] }}
+
+                </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p>No students registered yet.</p>
+
+            {% endif %}
+
+            <a href="/admin">
+                <button style="width:100%; padding:12px; margin-top:15px;">
+                    ← Back to Admin Dashboard
+                </button>
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

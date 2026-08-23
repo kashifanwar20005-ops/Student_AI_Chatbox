@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="chat-container">
+
+        <div class="chat-header">
+            <h1>👤 My Profile</h1>
+            <p>Student Information</p>
+        </div>
+
+        <div style="padding: 25px;">
+
+            <div class="message bot-message">
+                <strong>Name:</strong><br>
+                {{ name }}
+            </div>
+
+            <div class="message bot-message">
+                <strong>Email:</strong><br>
+                {{ email }}
+            </div>
+
+            <div style="margin-top: 20px;">
+
+                <a href="/dashboard">
+                    <button style="width:100%; padding:12px;">
+                        ← Back to Dashboard
+                    </button>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

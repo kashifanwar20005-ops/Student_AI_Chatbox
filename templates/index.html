@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Student Support</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="chat-container">
+
+        <div class="chat-header">
+            <h1>🤖 AI Student Support</h1>
+            <p>Your Academic AI Assistant</p>
+            <div style="margin-top: 8px; font-size: 12px;">
+    🟢 Online • Student Support Assistant
+</div>
+        </div>
+
+        <div class="chat-box" id="chatBox">
+            <div style="padding: 0 20px 10px 20px;">
+
+    <p style="font-size: 14px; margin-bottom: 10px;">
+        Quick Questions:
+    </p>
+
+    <button onclick="quickQuestion('What is Java?')"
+            style="margin: 4px; padding: 8px;">
+        ☕ Java
+    </button>
+
+    <button onclick="quickQuestion('What is Python?')"
+            style="margin: 4px; padding: 8px;">
+        🐍 Python
+    </button>
+
+    <button onclick="quickQuestion('What is DBMS?')"
+            style="margin: 4px; padding: 8px;">
+        🗄️ DBMS
+    </button>
+
+    <button onclick="quickQuestion('How should I prepare for placement?')"
+            style="margin: 4px; padding: 8px;">
+        💼 Placement
+    </button>
+
+</div>
+
+            <div class="message bot-message">
+                <strong>AI:</strong><br>
+{{ welcome_message }}
+            </div>
+
+        </div>
+
+        <div class="chat-input">
+
+            <input
+                type="text"
+                id="messageInput"
+                placeholder="Ask your question..."
+            >
+
+            <button onclick="sendMessage()">
+                Send
+            </button>
+
+        </div>
+        <button onclick="clearChat()"
+        style="margin: 10px 20px; padding: 8px 14px; border: none; border-radius: 8px; cursor: pointer;">
+    🗑️ Clear Chat
+</button>
+
+    </div>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

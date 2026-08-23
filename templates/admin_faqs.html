@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FAQ Management</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="chat-container">
+
+        <div class="chat-header">
+            <h1>📚 FAQ Management</h1>
+            <p>Manage Student Support Questions</p>
+        </div>
+
+        <div style="padding: 20px; overflow-y: auto;">
+
+            <form method="POST">
+
+                <input
+                    type="text"
+                    name="question"
+                    placeholder="Enter question"
+                    required
+                    style="width:100%; padding:12px; margin-bottom:12px;"
+                >
+
+                <textarea
+                    name="answer"
+                    placeholder="Enter answer"
+                    required
+                    style="width:100%; padding:12px; margin-bottom:12px; height:100px;"
+                ></textarea>
+
+                <select
+                    name="category"
+                    required
+                    style="width:100%; padding:12px; margin-bottom:15px;"
+                >
+                    <option value="">Select Category</option>
+                    <option value="academic">Academic Support</option>
+                    <option value="exam">Exam & Study Support</option>
+                    <option value="placement">Placement Support</option>
+                    <option value="services">Student Services</option>
+                </select>
+
+                <button
+                    type="submit"
+                    style="width:100%; padding:12px;"
+                >
+                    ➕ Add FAQ
+                </button>
+
+            </form>
+
+            <hr style="margin:20px 0;">
+
+            {% if faqs %}
+
+                {% for faq in faqs %}
+
+                <div class="message bot-message">
+
+                    <strong>Question:</strong><br>
+                    {{ faq["question"] }}<br><br>
+
+                    <strong>Answer:</strong><br>
+                    {{ faq["answer"] }}<br><br>
+
+                    <strong>Category:</strong>
+                    {{ faq["category"] }}
+                    <br><br>
+
+<a href="/admin/faqs/delete/{{ faq['id'] }}"
+   onclick="return confirm('Are you sure you want to delete this FAQ?');">
+<a href="/admin/faqs/edit/{{ faq['id'] }}">
+    <button
+        type="button"
+        style="padding:8px 12px; border:none; border-radius:8px; cursor:pointer; margin-right:5px;">
+        ✏️ Edit
+    </button>
+</a>
+    <button
+        type="button"
+        style="padding:8px 12px; border:none; border-radius:8px; cursor:pointer;">
+        🗑️ Delete
+    </button>
+
+</a>
+
+                </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p>No FAQs added yet.</p>
+
+            {% endif %}
+
+            <a href="/admin">
+                <button style="width:100%; padding:12px; margin-top:15px;">
+                    ← Back to Admin Dashboard
+                </button>
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

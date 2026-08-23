@@ -1,0 +1,6 @@
+.env
+venv/
+gemini_env/
+__pycache__/
+*.pyctemplates/oracleJdk-26/
+templates/oracleJdk-26/

@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Student Support</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea, #764ba2, #6a5acd);
+            overflow: hidden;
+            position: relative;
+        }
+
+        body::before,
+        body::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(5px);
+            opacity: 0.25;
+            animation: float 7s infinite ease-in-out;
+        }
+
+        body::before {
+            width: 300px;
+            height: 300px;
+            background: white;
+            top: -80px;
+            left: -80px;
+        }
+
+        body::after {
+            width: 350px;
+            height: 350px;
+            background: #00e5ff;
+            bottom: -120px;
+            right: -100px;
+            animation-delay: 2s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(30px);
+            }
+        }
+
+        .auth-card {
+            width: 420px;
+            max-width: 92%;
+            padding: 35px;
+            border-radius: 28px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25);
+            color: white;
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto 15px;
+            border-radius: 22px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 38px;
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .title {
+            text-align: center;
+            font-size: 27px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            text-align: center;
+            margin-top: 8px;
+            margin-bottom: 28px;
+            font-size: 14px;
+            opacity: 0.85;
+        }
+
+        .toggle {
+            display: flex;
+            background: rgba(0, 0, 0, 0.15);
+            border-radius: 14px;
+            padding: 5px;
+            margin-bottom: 25px;
+        }
+
+        .toggle button {
+            width: 50%;
+            border: none;
+            padding: 11px;
+            border-radius: 10px;
+            cursor: pointer;
+            background: transparent;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .toggle button.active {
+            background: white;
+            color: #6548c5;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+        }
+
+        .form-title {
+            font-size: 20px;
+            margin-bottom: 18px;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 14px;
+        }
+
+        .input-group span {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 18px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 14px 14px 14px 45px;
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: 13px;
+            outline: none;
+            background: rgba(255,255,255,0.12);
+            color: white;
+            font-size: 14px;
+        }
+
+        .input-group input::placeholder {
+            color: rgba(255,255,255,0.75);
+        }
+
+        .input-group input:focus {
+            border-color: white;
+            background: rgba(255,255,255,0.18);
+        }
+
+        .main-btn {
+            width: 100%;
+            border: none;
+            padding: 14px;
+            margin-top: 8px;
+            border-radius: 13px;
+            background: white;
+            color: #6548c5;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .main-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .switch-text {
+            text-align: center;
+            margin-top: 22px;
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        .switch-text a {
+            color: white;
+            font-weight: bold;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 11px;
+            opacity: 0.65;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 480px) {
+            .auth-card {
+                padding: 25px;
+            }
+
+            .title {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="auth-card">
+
+    <div class="logo">🎓</div>
+
+    <div class="title">
+        AI Student Support
+    </div>
+
+    <div class="subtitle">
+        Your smart academic companion
+    </div>
+
+    <div class="toggle">
+
+        <button id="loginTab"
+                class="active"
+                onclick="showLogin()">
+            🔐 Login
+        </button>
+
+        <button id="registerTab"
+                onclick="showRegister()">
+            📝 Register
+        </button>
+
+    </div>
+
+    <div id="loginBox">
+
+        <div class="form-title">
+            Welcome Back 👋
+        </div>
+
+        <form action="/login" method="POST">
+
+            <div class="input-group">
+                <span>📧</span>
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="Email address"
+                    required
+                >
+            </div>
+
+            <div class="input-group">
+                <span>🔒</span>
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Password"
+                    required
+                >
+            </div>
+
+            <button class="main-btn" type="submit">
+                Login to Dashboard →
+            </button>
+
+        </form>
+
+        <div class="switch-text">
+            New student?
+            <a onclick="showRegister()">Create an account</a>
+        </div>
+
+    </div>
+
+    <div id="registerBox" class="hidden">
+
+        <div class="form-title">
+            Create Your Account 🚀
+        </div>
+
+        <form action="/register" method="POST">
+
+            <div class="input-group">
+                <span>👤</span>
+                <input
+                    type="text"
+                    name="name"
+                    placeholder="Full name"
+                    required
+                >
+            </div>
+
+            <div class="input-group">
+                <span>📧</span>
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="Email address"
+                    required
+                >
+            </div>
+
+            <div class="input-group">
+                <span>🔒</span>
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Create password"
+                    required
+                >
+            </div>
+
+            <button class="main-btn" type="submit">
+                Create Account →
+            </button>
+
+        </form>
+
+        <div class="switch-text">
+            Already have an account?
+            <a onclick="showLogin()">Login here</a>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        🎓 Student Support System • Secure & Smart
+    </div>
+
+</div>
+
+<script>
+
+function showRegister() {
+
+    document.getElementById("loginBox").classList.add("hidden");
+    document.getElementById("registerBox").classList.remove("hidden");
+
+    document.getElementById("loginTab").classList.remove("active");
+    document.getElementById("registerTab").classList.add("active");
+}
+
+function showLogin() {
+
+    document.getElementById("registerBox").classList.add("hidden");
+    document.getElementById("loginBox").classList.remove("hidden");
+
+    document.getElementById("registerTab").classList.remove("active");
+    document.getElementById("loginTab").classList.add("active");
+}
+
+</script>
+
+</body>
+</html>

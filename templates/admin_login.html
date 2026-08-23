@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Login | AI Student Support</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea, #764ba2, #5b21b6);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Background circles */
+
+        body::before,
+        body::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(5px);
+            opacity: 0.25;
+            animation: float 7s infinite ease-in-out;
+        }
+
+        body::before {
+            width: 320px;
+            height: 320px;
+            background: white;
+            top: -100px;
+            left: -100px;
+        }
+
+        body::after {
+            width: 380px;
+            height: 380px;
+            background: #00e5ff;
+            right: -130px;
+            bottom: -140px;
+            animation-delay: 2s;
+        }
+
+        @keyframes float {
+
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(30px);
+            }
+        }
+
+        /* Main Card */
+
+        .admin-card {
+            width: 430px;
+            max-width: 92%;
+            padding: 35px;
+            border-radius: 28px;
+
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+
+            border: 1px solid rgba(255,255,255,0.25);
+
+            box-shadow:
+                0 25px 60px rgba(0,0,0,0.25);
+
+            color: white;
+
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Logo */
+
+        .logo {
+            width: 75px;
+            height: 75px;
+
+            margin: 0 auto 16px;
+
+            border-radius: 22px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 38px;
+
+            background: rgba(255,255,255,0.20);
+
+            box-shadow:
+                0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .title {
+            text-align: center;
+            font-size: 27px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            text-align: center;
+            margin-top: 8px;
+            margin-bottom: 28px;
+
+            font-size: 13px;
+            opacity: 0.85;
+        }
+
+        /* Security badge */
+
+        .security {
+            width: fit-content;
+            margin: 0 auto 25px;
+
+            padding: 7px 13px;
+
+            border-radius: 20px;
+
+            background: rgba(0,0,0,0.15);
+
+            font-size: 11px;
+
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .security-dot {
+            width: 8px;
+            height: 8px;
+
+            background: #22c55e;
+
+            border-radius: 50%;
+        }
+
+        /* Form */
+
+        .form-title {
+            font-size: 20px;
+            margin-bottom: 18px;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 15px;
+        }
+
+        .input-group span {
+            position: absolute;
+
+            left: 14px;
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            font-size: 18px;
+        }
+
+        .input-group input {
+            width: 100%;
+
+            padding: 14px 14px 14px 45px;
+
+            border: 1px solid rgba(255,255,255,0.25);
+
+            border-radius: 13px;
+
+            outline: none;
+
+            background: rgba(255,255,255,0.12);
+
+            color: white;
+
+            font-size: 14px;
+        }
+
+        .input-group input::placeholder {
+            color: rgba(255,255,255,0.75);
+        }
+
+        .input-group input:focus {
+            border-color: white;
+
+            background: rgba(255,255,255,0.18);
+
+            box-shadow: 0 0 0 3px rgba(255,255,255,0.08);
+        }
+
+        /* Button */
+
+        .login-btn {
+            width: 100%;
+
+            border: none;
+
+            padding: 14px;
+
+            margin-top: 8px;
+
+            border-radius: 13px;
+
+            background: white;
+
+            color: #5b21b6;
+
+            font-size: 15px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition: 0.25s;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        /* Footer */
+
+        .footer {
+            text-align: center;
+
+            margin-top: 25px;
+
+            font-size: 11px;
+
+            opacity: 0.65;
+        }
+
+        .admin-note {
+            text-align: center;
+
+            margin-top: 18px;
+
+            font-size: 11px;
+
+            opacity: 0.75;
+        }
+
+        @media (max-width: 480px) {
+
+            .admin-card {
+                padding: 25px;
+            }
+
+            .title {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="admin-card">
+
+    <!-- Logo -->
+
+    <div class="logo">
+        🛠️
+    </div>
+
+    <!-- Heading -->
+
+    <div class="title">
+        Admin Portal
+    </div>
+
+    <div class="subtitle">
+        AI Student Support Administration
+    </div>
+
+    <!-- Security -->
+
+    <div class="security">
+        <span class="security-dot"></span>
+        Secure Administrator Access
+    </div>
+
+    <!-- Login -->
+
+    <div class="form-title">
+        Welcome, Admin 👋
+    </div>
+
+    <form method="POST">
+
+        <div class="input-group">
+
+            <span>👤</span>
+
+            <input
+                type="text"
+                name="username"
+                placeholder="Admin username"
+                required
+            >
+
+        </div>
+
+
+        <div class="input-group">
+
+            <span>🔒</span>
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Admin password"
+                required
+            >
+
+        </div>
+
+
+        <button
+            type="submit"
+            class="login-btn">
+
+            🔐 Login to Admin Dashboard →
+
+        </button>
+
+    </form>
+
+    <div class="admin-note">
+        Authorized administrators only
+    </div>
+
+    <div class="footer">
+        🛡️ AI Student Support • Admin Portal
+    </div>
+
+</div>
+
+</body>
+</html>

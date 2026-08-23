@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Chat History</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="chat-container">
+
+        <div class="chat-header">
+            <h1>📚 Chat History</h1>
+            <p>Your previous student support conversations</p>
+        </div>
+
+        <div class="chat-box">
+
+            {% if chats %}
+
+                {% for chat in chats %}
+
+                    <div class="message user-message">
+                        <strong>You:</strong><br>
+                        {{ chat["user_message"] }}
+                    </div>
+
+                    <div class="message bot-message">
+                        <strong>AI:</strong><br>
+                        {{ chat["bot_response"] }}
+
+                        <br><br>
+
+                        <small>
+                            {{ chat["created_at"] }}
+                        </small>
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="message bot-message">
+                    No chat history available yet.
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</body>
+</html>
